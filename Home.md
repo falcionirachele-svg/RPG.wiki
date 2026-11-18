@@ -108,3 +108,25 @@ Un controller per ogni schermata:
 * Nuova mossa/nemico: si possono creare nuovi nemici e nuove mosse aggiungendoli al file json, rispettando il formato usato.
 
 * Nuova schermata: inserendo un nuovo file fxml con l'apposito controller e il metodo su SceneManager.
+
+## Dichiarazione sull'uso di strumenti di intelligenza artificiale
+
+#### Google Gemini
+
+Utilizzato per:
+- **Comprensione di concetti teorici**: chiarimento di logiche di programmazione e concetti non ancora consolidati;
+- **Debugging**: analisi di errori di compilazione ed esecuzione;
+- **Generazione di codice**: stesura di specifiche sezioni a partire da prompt mirati (es. metodi di repository).
+
+#### GitHub Copilot
+
+Utilizzato per:
+- **Supporto logico**: alternative implementative nei momenti di difficoltà nella scrittura manuale del codice.
+
+### Modalità di impiego e controllo personale
+
+Ogni blocco di codice suggerito dall'AI è stato:
+1. **Letto e compreso** integralmente prima dell'accettazione;
+2. **Adattato** alle convenzioni e all'architettura del progetto (nomi, stile, pattern);
+
+L'AI è stata impiegata esclusivamente come strumento di supporto: le decisioni progettuali sono state prese dalla sottoscritta.
