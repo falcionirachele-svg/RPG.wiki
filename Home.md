@@ -59,5 +59,26 @@ La _Logica_ :
 
 * AttackResult: DTO per incapsulare il risultato finale di uno scontro, usato per ottenere gli esiti di ogni attacco da mostrare durante un turno di battaglia.
 
+### View: 
+
+La gestione dell'interfaccia utente avviene attraverso:
+
+* File FXML: Combattimento.fxml, Risultato.fxml, SchermataFinale.fxml, SchermataIniziale.fxml
+* style.css: foglio di stile per garantire un aspetto grafico omogeneo alle varie schermate.
+* File immagini
+* SceneManager: Classe che collega la UI ai controller, consentendo il passaggio a altre schermate.
+* Sprites: Classe che carica gli sprite dei personaggi, sfruttando il nome dei nemici o il tipo del personaggio per recuperare la corretta immagine.
+
 ### Controller: 
+
+Un controller per ogni schermata:
+
+* MenuController: Controller del menu iniziale, per avviare una nuova partita, caricarne una o uscire dal gioco.
+* BattleController: Controller della battaglia, l'utente può selezionare una mossa o lo scudo, proietta i risultati di ogni attacco.
+* ResultController: Controller per la schermata dei risultati dello scontro, mostra le info del BattleResult e in caso di vittoria ti permettere di proseguire altrimenti solo di tornare al Menu.
+* EndController: Controller per la schermata di fine gioco (quando finiscono i nemici da affrontare).
+
+### Persistenza: 
+
+
 
