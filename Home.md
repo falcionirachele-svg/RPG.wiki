@@ -64,9 +64,13 @@ La _Logica_ :
 La gestione dell'interfaccia utente avviene attraverso:
 
 * File FXML: Combattimento.fxml, Risultato.fxml, SchermataFinale.fxml, SchermataIniziale.fxml
+
 * style.css: foglio di stile per garantire un aspetto grafico omogeneo alle varie schermate.
+
 * File immagini
+
 * SceneManager: Classe che collega la UI ai controller, consentendo il passaggio a altre schermate.
+
 * Sprites: Classe che carica gli sprite dei personaggi, sfruttando il nome dei nemici o il tipo del personaggio per recuperare la corretta immagine.
 
 ### Controller: 
@@ -74,11 +78,26 @@ La gestione dell'interfaccia utente avviene attraverso:
 Un controller per ogni schermata:
 
 * MenuController: Controller del menu iniziale, per avviare una nuova partita, caricarne una o uscire dal gioco.
+
 * BattleController: Controller della battaglia, l'utente può selezionare una mossa o lo scudo, proietta i risultati di ogni attacco.
+
 * ResultController: Controller per la schermata dei risultati dello scontro, mostra le info del BattleResult e in caso di vittoria ti permettere di proseguire altrimenti solo di tornare al Menu.
+
 * EndController: Controller per la schermata di fine gioco (quando finiscono i nemici da affrontare).
 
 ### Persistenza: 
 
+* Repository: Classe astratta che contiene i metodi comuni dei vari repository, in particolare i metodi che necessitano delle transazioni per modificare il db.
 
+* JPAUtil: Classe di utilità per la configurazione di JPA. Ha il compito cruciale di istanziare l'EntityManagerFactory una singola volta all'avvio dell'applicazione e di garantirne la chiusura sicura al termine. Fornisce inoltre i metodi per generare singole istanze di EntityManager, richiamate dalle classi Repository per incapsulare e gestire in sicurezza le singole transazioni verso il database.
+
+* EnemyRepo, PlayerRepo, MoveRepo: Repository delle diverse entità.
+
+* DataInitializer: Classe che si occupa di popolare il db al primo avvio dell'app con i dati del file json.
+
+* EnemyData, GameData, MoveData, PlayerData: DTO usati per trasferire i dati del json a entità del db.
+
+* data.json: File json che contiene le informazioni iniziali per avviare il gioco (nemici, mosse e tipologie di personaggi).
+
+* persistence.xml: File di configurazione della persistenza
 
