@@ -6,7 +6,7 @@ In questa documentazione è descritta l'architettura software del gioco, le scel
 
 * Selezione della Classe: Il giocatore può avviare la partita scegliendo tra tre classi iniziali (Guerriero, Mago, Ladro), ognuna con statistiche uniche.
 
-* Generazione Avversari: Il sistema genera automaticamente un nemico il cui livello è bilanciato rispetto a quello del giocatore.
+* Generazione Avversari: Il sistema seleziona casualmente un nemico il cui livello è bilanciato rispetto a quello del giocatore.
 
 * Sistema di Combattimento a Turni: Tramite la GUI, il giocatore può scegliere la propria strategia, alternando l'uso di mosse offensive specifiche per la propria classe e l'uso dello scudo (difesa).
 
@@ -14,7 +14,7 @@ In questa documentazione è descritta l'architettura software del gioco, le scel
 
 * Storico delle Partite: Un registro accessibile dal menu principale che tiene traccia dei combattimenti precedenti (nome e personaggio scelto, con livello raggiunto), permettendo al giocatore di riprendere le sfide precedenti.
 
-## Responsabilità individuate:
+## Responsabilità individuate
 
 Il sistema è stato diviso in componenti con responsabilità ben distinte e separate, seguendo il pattern architetturale MVC:
 
@@ -23,7 +23,7 @@ Nel model ho inserito la parte dati e la logica principale dell'applicazione.
  
 Le _Entità_ : 
 
-* GameCharacter: Classe astratta che contiene le logiche condivise del player e del nemico, utile per il polimorfismo nelle battaglie. Unica tabella dove vengono salvati entrambi, distinti da una colonna per il sottotipo (dtype).
+* GameCharacter: Classe astratta che contiene _i dati e le logiche di dominio_, condivise del player e del nemico, utile per il polimorfismo nelle battaglie. Unica tabella dove vengono salvati entrambi, distinti da una colonna per il sottotipo (dtype).
 
 | Nome Campo | Tipo Dato | Descrizione |
 | :--- | :--- | :--- |
@@ -40,7 +40,7 @@ Le _Entità_ :
 
 * Player: Sottoclasse di GameCharacter, possiede un solo campo in più rispetto all'Enemy. Il type (String), che indica il tipo di giocatore scelto (mago, ladro o guerriero).
 
-* Move: Classe che rappresenta una singola mossa.
+* Move: Classe che contiene _i dati e la logica di dominio_ di una singola mossa.
 
 | Nome Campo | Tipo Dato | Descrizione |
 | :--- | :--- | :--- |
@@ -51,13 +51,13 @@ Le _Entità_ :
 
 La _Logica_ :
 
-* Battle: Gestisce le regole di dominio e lo stato del singolo scontro. Applica matematicamente i danni delle mosse, scala l'uso degli scudi e verifica le condizioni di fine partita controllando se i punti vita di uno dei due GameCharacter arrivano a zero.
+* Battle: Gestisce _le regole del singolo scontro_. Applica matematicamente i danni delle mosse, scala l'uso degli scudi e verifica le condizioni di fine partita controllando se i punti vita di uno dei due GameCharacter arrivano a zero.
 
-* GameService: Funge da Service Layer (livello di servizio) per l'intera applicazione. Ha la responsabilità di astrarre l'accesso ai dati: recupera e salva le informazioni sul database tramite i Repository e le elabora per fornirle pronte all'uso ai Controller. Si occupa dell'avvio di una nuova battaglia o della ripresa di una vecchia, e ne gestisce la fine.
+* GameService: Funge da Service Layer (livello di servizio) per l'intera applicazione. Ha la responsabilità di _astrarre l'accesso ai dati_: recupera e salva le informazioni sul database tramite i Repository e le elabora per fornirle pronte all'uso ai Controller. Si occupa dell'avvio di una nuova battaglia o della ripresa di una vecchia, e ne gestisce la fine.
 
-* BattleResult: DTO per incapsulare in modo pulito l'esito di un turno di battaglia, per poi comunicarlo all'EndController senza esporre logiche interne.
+* BattleResult: DTO per incapsulare in modo pulito l'esito finale di una battaglia, per poi comunicarlo a ResultController senza esporre logiche interne.
 
-* AttackResult: DTO per incapsulare il risultato finale di uno scontro, usato per ottenere gli esiti di ogni attacco da mostrare durante un turno di battaglia.
+* AttackResult: record/DTO per incapsulare il risultato di un'attacco, usato per ottenere gli esiti di ogni attacco da mostrare durante un turno di battaglia.
 
 ### View: 
 
@@ -69,9 +69,9 @@ La gestione dell'interfaccia utente avviene attraverso:
 
 * File immagini
 
-* SceneManager: Classe che collega la UI ai controller, consentendo il passaggio a altre schermate.
+* SceneManager: Classe che _collega la UI ai controller_, consentendo il passaggio a altre schermate.
 
-* Sprites: Classe che carica gli sprite dei personaggi, sfruttando il nome dei nemici o il tipo del personaggio per recuperare la corretta immagine.
+* Sprites: Classe che _carica gli sprite_ dei personaggi, sfruttando il nome dei nemici o il tipo del personaggio per recuperare la corretta immagine.
 
 ### Controller: 
 
@@ -93,11 +93,18 @@ Un controller per ogni schermata:
 
 * EnemyRepo, PlayerRepo, MoveRepo: Repository delle diverse entità.
 
-* DataInitializer: Classe che si occupa di popolare il db al primo avvio dell'app con i dati del file json.
+* DataInitializer: Classe che si occupa di _popolare il db al primo avvio_ dell'app con i dati del file json.
 
-* EnemyData, GameData, MoveData, PlayerData: DTO usati per trasferire i dati del json a entità del db.
+* EnemyData, GameData, MoveData, PlayerData: record/DTO utilizzati per la deserializzazione json nel DataInitializer, contenitori temporanei usati per salvare i dati come entità a db. 
 
 * data.json: File json che contiene le informazioni iniziali per avviare il gioco (nemici, mosse e tipologie di personaggi).
 
-* persistence.xml: File di configurazione della persistenza
+* persistence.xml: File di configurazione della persistenza.
 
+## Estendibilità
+
+* Nuova classe personaggio: implementando una nuova sottoclasse di GameCharacter e aggiungendo una nuova riga nel json.
+
+* Nuova mossa/nemico: si possono creare nuovi nemici e nuove mosse aggiungendoli al file json, rispettando il formato usato.
+
+* Nuova schermata: inserendo un nuovo file fxml con l'apposito controller e il metodo su SceneManager.
